@@ -321,6 +321,116 @@ function bactive_get_size_charts() {
 			'alt' => 'The Clubhouse Zip Polo size chart showing where to measure the polo.',
 			'description' => 'The Clubhouse Zip Polo measurements in centimeters (cm). Each size lists Length, Bust, Waist, Sleeve Length and Shoulder Width, in that order. S: 54, 86, 72, 23.4, 38. M: 56, 90, 76, 24, 39. L: 58, 94, 80, 24.6, 40. XL: 60, 100, 84, 25.2, 41.5. 2XL: 61, 106, 88, 25.8, 43. 3XL: 62, 112, 92, 26.4, 44.5. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder Width: Measure across the back from shoulder seam to shoulder seam. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
 		),
+		'clubline-polo' => array(
+			'product_slugs' => array( 'the-clubline-polo' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Clubline Polo',
+			'image' => 'clubline-polo-illustrated-20261116.jpg',
+			'alt' => 'Clubline Polo size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Clubline Polo measurements in centimeters (cm). Each size lists Length, Shoulder Width, Bust and Waist, in that order. S: 58, 35, 82, 74. M: 60, 36, 86, 78. L: 62, 37, 90, 82. XL: 64, 38.5, 96, 88. 2XL: 65, 40, 108, 94. 3XL: 66, 41.5, 108, 100. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder Width: Measure across the back from shoulder seam to shoulder seam. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'gym-essential-tank' => array(
+			'product_slugs' => array( 'the-gym-essential-tank' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Gym Essential Tank',
+			'image' => 'gym-essential-tank-illustrated-20261116.jpg',
+			'alt' => 'Gym Essential Tank size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Gym Essential Tank measurements in centimeters (cm). Each size lists Length, Bust and Hem, in that order. S/6: 56.5, 81, 86. M/8: 58, 85, 90. L/10: 59.5, 89, 94. XL/12: 61, 93, 98. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Hem: Measure around the bottom opening of the top. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'coreflex-sports-bra' => array(
+			'product_slugs' => array( 'the-coreflex-sports-bra' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'CoreFlex Sports Bra',
+			'image' => 'coreflex-sports-bra-illustrated-20261116.jpg',
+			'alt' => 'CoreFlex Sports Bra size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'CoreFlex Sports Bra measurements in centimeters (cm). Each size lists Length, Bust and Hem Circumference, in that order. 4: 34.5, 71, 61. 6: 35.5, 75, 65. 8: 36.5, 79, 69. 10: 37.5, 83, 73. 12: 38.5, 87, 77. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Hem: Measure around the bottom opening of the top. Length: Measure from the highest point of the shoulder down to the hem. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'warm-up-jacket' => array(
+			'product_slugs' => array( 'the-warm-up-jacket' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Warm-Up Jacket',
+			'image' => 'warm-up-jacket-illustrated-20261116.jpg',
+			'alt' => 'Warm-Up Jacket size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Warm-Up Jacket measurements in centimeters (cm). Each size lists Bust, Length, Shoulder and Sleeve Length, in that order. S: 37, 54.5, 32.5, 61. M: 39, 56, 34.5, 62. L: 41, 57.5, 36.5, 63. XL: 43, 59, 38.5, 64. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder: Measure across the widest part of the shoulders. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'all-size-pleated-skort' => array(
+			'product_slugs' => array( 'all-size-pleated-skort' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'All-Size Pleated Skort',
+			'image' => 'all-size-pleated-skort-illustrated-20261116.jpg',
+			'alt' => 'All-Size Pleated Skort size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'All-Size Pleated Skort measurements in centimeters (cm). Each size lists Length, Waist, Inner Hip, Inner Leg Opening and Inner Length, in that order. L: 37, 72, 80, 44, 9.1. XL: 38, 76, 84, 46, 9.4. 2XL: 39, 80, 88, 48, 9.7. 3XL: 40, 84, 92, 50, 10.0. How to measure: Length: Measure from the top of the waistband to the hem. Waist: Measure around the narrowest part of your waist. Inner Hip: Measure around the fullest part of your hips (below the waistband). Inner Leg Opening: Measure across the leg opening of the built-in shorts. Inner Length: Measure the length of the inner shorts (from crotch to hem). Please allow 1–2 cm difference due to manual measurement. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'match-polo' => array(
+			'product_slugs' => array( 'the-match-polo' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Match Polo',
+			'image' => 'match-polo-illustrated-20261116.jpg',
+			'alt' => 'Match Polo size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Match Polo measurements in centimeters (cm). Each size lists Bust, Shoulder and Length, in that order. S: 82, 36, 48. M: 86, 37.5, 49.5. L: 90, 39, 51. XL: 94, 40.5, 52.5. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Shoulder: Measure across the back from shoulder seam to shoulder seam. Length: Measure from the highest point of the shoulder down to the hem. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'everyday-tee' => array(
+			'product_slugs' => array( 'the-everyday-tee' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Everyday Tee',
+			'image' => 'everyday-tee-illustrated-20261116.jpg',
+			'alt' => 'Everyday Tee size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Everyday Tee measurements in centimeters (cm). Each size lists Length, Bust and Shoulder, in that order. S: 55, 74, 32.5. M: 56, 78, 33.7. L: 57, 82, 34.9. XL: 58, 86, 36.1. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder: Measure across the back from shoulder seam to shoulder seam. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'swing-skort' => array(
+			'product_slugs' => array( 'the-swing-skort' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Swing Skort',
+			'image' => 'swing-skort-illustrated-20261116.jpg',
+			'alt' => 'Swing Skort size chart with labeled measurements and illustrated measuring instructions.',
+			'description' => 'Swing Skort measurements in centimeters (cm). Each size lists Length, Waist, Inner Hip, Inner Leg Opening and Inner Length, in that order. S: 35, 64, 72, 40, 8.5. M: 36, 68, 76, 42, 8.8. L: 37, 72, 80, 44, 9.1. XL: 38, 76, 84, 46, 9.4. 2XL: 39, 80, 88, 48, 9.7. How to measure: Length: Measure from the top of the waistband to the hem. Waist: Measure around the narrowest part of your waist. Inner Hip: Measure around the fullest part of your hips (below the waistband). Inner Leg Opening: Measure across the leg opening of the built-in shorts. Inner Length: Measure the length of the inner shorts (from crotch to hem). Please allow 1–2 cm difference due to manual measurement. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+			'note' => 'This chart uses letter sizes. The size selector uses numbers.',
+		),
+		'flow-skort' => array(
+			'product_slugs' => array( 'the-flow-skort' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Flow Skort',
+			'image' => 'flow-skort-illustrated-20261203.jpg',
+			'alt' => 'Flow Skort size chart with illustrated measuring instructions.',
+			'description' => 'Flow Skort measurements in centimeters (cm). Each size lists Length, Waist and Hip, in that order. S: 33, 62, 72. M: 34, 66, 78. L: 35, 70, 84. XL: 36, 74, 90. How to measure: Length: Measure from the top of the waistband to the hem. Waist: Measure around the narrowest part of your waist. Hip: Measure around the fullest part of your hips. Please allow 1–2 cm difference due to manual measurement. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'mesh-flow-skort' => array(
+			'product_slugs' => array( 'the-mesh-flow-skort' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Mesh Flow Skort',
+			'image' => 'mesh-flow-skort-illustrated-20261203.jpg',
+			'alt' => 'Mesh Flow Skort size chart with illustrated measuring instructions.',
+			'description' => 'Mesh Flow Skort measurements in centimeters (cm). Each size lists Waist, Hip and Length, in that order. S: 63, 73, 30.5. M: 68, 78, 31.5. L: 73, 83, 32.5. XL: 78, 88, 33.5. How to measure: Waist: Measure around the narrowest part of your waist. Hip: Measure around the fullest part of your hips. Length: Measure from the top of the waistband to the hem. Please allow 1–2 cm difference due to manual measurement. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'mesh-overlay-biker-skort' => array(
+			'product_slugs' => array( 'the-mesh-overlay-biker-skort' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Mesh Overlay Biker Skort',
+			'image' => 'mesh-overlay-biker-skort-illustrated-20261203.jpg',
+			'alt' => 'Mesh Overlay Biker Skort size chart with illustrated measuring instructions.',
+			'description' => 'Mesh Overlay Biker Skort measurements in centimeters (cm). Each size lists Waist, Length and Hip, in that order. S: 56, 29, 66. M: 60, 30, 70. L: 64, 31, 74. XL: 68, 32, 78. How to measure: Waist: Measure around the narrowest part of your waist. Length: Measure from the top of the waistband to the hem. Hip: Measure around the fullest part of your hips. Please allow 1–2 cm difference due to manual measurement. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+		),
+		'cross-back-bra' => array(
+			'product_slugs' => array( 'the-cross-back-bra' ),
+			'width' => 853,
+			'height' => 1280,
+			'name' => 'Cross-back Bra',
+			'image' => 'cross-back-bra-illustrated-20261203.jpg',
+			'alt' => 'Cross-back Bra size chart with illustrated measuring instructions.',
+			'description' => 'Cross-back Bra measurements in inches (in). Each size lists Length, Bust and Under Bust, in that order. S: 27, 34.5, 31.5. M: 28, 36.5, 33.5. L: 29, 38.5, 35.5. XL: 30, 40.5, 36.5. How to measure: Bust: Measure around the fullest part of your bust, keeping the tape level. Under Bust: Measure around the bottom opening of the bra. Length: Measure from the highest point of the shoulder down to the hem. Please allow 1–2 cm difference due to fabric stretch and manufacturing. If you are between sizes, we recommend sizing up for a more comfortable fit.',
+			'note' => 'This chart lists shoulder-to-hem lengths of 27–30 inches. Please confirm the length with B Active before ordering.',
+		),
 	);
 	return $charts;
 }
@@ -357,6 +467,9 @@ function bactive_get_size_guide_content( $heading_id = '', $chart = '' ) {
 			$description_id = $chart . '-measurements-description';
 		?>
 		<h2<?php echo $heading_attribute; ?> class="bactive-size-chart-anchor"><?php echo esc_html( $guide['name'] . ' size chart' ); ?></h2>
+		<?php if ( ! empty( $guide['note'] ) ) : ?>
+		<p><?php echo esc_html( $guide['note'] ); ?> <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact us to confirm your size.</a></p>
+		<?php endif; ?>
 		<figure class="bactive-size-illustration">
 			<a href="<?php echo esc_url( $image_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'Open the ' . $guide['name'] . ' illustrated size guide full size in a new tab' ); ?>" aria-describedby="<?php echo esc_attr( $description_id ); ?>">
 				<img src="<?php echo esc_url( $image_url ); ?>" width="<?php echo esc_attr( $guide['width'] ); ?>" height="<?php echo esc_attr( $guide['height'] ); ?>" loading="lazy" alt="<?php echo esc_attr( $guide['alt'] ); ?>">

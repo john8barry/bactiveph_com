@@ -246,6 +246,254 @@ const guides = [
         ],
         instructions: ['Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder Width: Measure across the back from shoulder seam to shoulder seam. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve.'],
     },
+    {
+        "chart": "clubline-polo",
+        "slugs": [
+            "the-clubline-polo"
+        ],
+        "name": "Clubline Polo",
+        "filename": "clubline-polo-illustrated-20261116.jpg",
+        "sha256": "ce144221d8b39690a7037fee950e87bacd39fdaded74dd9dc957c52713e6026e",
+        "values": [
+            "Each size lists Length, Shoulder Width, Bust and Waist, in that order.",
+            "S: 58, 35, 82, 74.",
+            "M: 60, 36, 86, 78.",
+            "L: 62, 37, 90, 82.",
+            "XL: 64, 38.5, 96, 88.",
+            "2XL: 65, 40, 108, 94.",
+            "3XL: 66, 41.5, 108, 100."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder Width: Measure across the back from shoulder seam to shoulder seam. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve."
+        ]
+    },
+    {
+        "chart": "gym-essential-tank",
+        "slugs": [
+            "the-gym-essential-tank"
+        ],
+        "name": "Gym Essential Tank",
+        "filename": "gym-essential-tank-illustrated-20261116.jpg",
+        "sha256": "5edf3a7fdbae5f67020ce2ccdd6e7cc479546ca341256b80f9506623a8ab6464",
+        "values": [
+            "Each size lists Length, Bust and Hem, in that order.",
+            "S/6: 56.5, 81, 86.",
+            "M/8: 58, 85, 90.",
+            "L/10: 59.5, 89, 94.",
+            "XL/12: 61, 93, 98."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Hem: Measure around the bottom opening of the top."
+        ]
+    },
+    {
+        "chart": "coreflex-sports-bra",
+        "slugs": [
+            "the-coreflex-sports-bra"
+        ],
+        "name": "CoreFlex Sports Bra",
+        "filename": "coreflex-sports-bra-illustrated-20261116.jpg",
+        "sha256": "77310f89c36535565ff14b75ebd16e95b6bbd0c89ad957574b9c0456ad2b4a89",
+        "values": [
+            "Each size lists Length, Bust and Hem Circumference, in that order.",
+            "4: 34.5, 71, 61.",
+            "6: 35.5, 75, 65.",
+            "8: 36.5, 79, 69.",
+            "10: 37.5, 83, 73.",
+            "12: 38.5, 87, 77."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Hem: Measure around the bottom opening of the top. Length: Measure from the highest point of the shoulder down to the hem."
+        ]
+    },
+    {
+        "chart": "warm-up-jacket",
+        "slugs": [
+            "the-warm-up-jacket"
+        ],
+        "name": "Warm-Up Jacket",
+        "filename": "warm-up-jacket-illustrated-20261116.jpg",
+        "sha256": "8c796bd5a59673eb7b4eb1609939ac6e7edf3ab8d6cf1be21afa9c0521b49db6",
+        "values": [
+            "Each size lists Bust, Length, Shoulder and Sleeve Length, in that order.",
+            "S: 37, 54.5, 32.5, 61.",
+            "M: 39, 56, 34.5, 62.",
+            "L: 41, 57.5, 36.5, 63.",
+            "XL: 43, 59, 38.5, 64."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder: Measure across the widest part of the shoulders. Sleeve Length: Measure from the shoulder seam down to the end of the sleeve."
+        ]
+    },
+    {
+        "chart": "all-size-pleated-skort",
+        "slugs": [
+            "all-size-pleated-skort"
+        ],
+        "name": "All-Size Pleated Skort",
+        "filename": "all-size-pleated-skort-illustrated-20261116.jpg",
+        "sha256": "332166447c6b29105aeb86a065a9ee707d58b9fe0efde5de29f1c6c57022a741",
+        "values": [
+            "Each size lists Length, Waist, Inner Hip, Inner Leg Opening and Inner Length, in that order.",
+            "L: 37, 72, 80, 44, 9.1.",
+            "XL: 38, 76, 84, 46, 9.4.",
+            "2XL: 39, 80, 88, 48, 9.7.",
+            "3XL: 40, 84, 92, 50, 10.0."
+        ],
+        "instructions": [
+            "Length: Measure from the top of the waistband to the hem. Waist: Measure around the narrowest part of your waist. Inner Hip: Measure around the fullest part of your hips (below the waistband). Inner Leg Opening: Measure across the leg opening of the built-in shorts. Inner Length: Measure the length of the inner shorts (from crotch to hem)."
+        ]
+    },
+    {
+        "chart": "match-polo",
+        "slugs": [
+            "the-match-polo"
+        ],
+        "name": "Match Polo",
+        "filename": "match-polo-illustrated-20261116.jpg",
+        "sha256": "26602e97ddfd489036e29f0be16d4d5da8847b8093be92b36a8fa56c76209c0b",
+        "values": [
+            "Each size lists Bust, Shoulder and Length, in that order.",
+            "S: 82, 36, 48.",
+            "M: 86, 37.5, 49.5.",
+            "L: 90, 39, 51.",
+            "XL: 94, 40.5, 52.5."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Shoulder: Measure across the back from shoulder seam to shoulder seam. Length: Measure from the highest point of the shoulder down to the hem."
+        ]
+    },
+    {
+        "chart": "everyday-tee",
+        "slugs": [
+            "the-everyday-tee"
+        ],
+        "name": "Everyday Tee",
+        "filename": "everyday-tee-illustrated-20261116.jpg",
+        "sha256": "5dd4ce3ad2300f43b769a3eadaa04dc86a168bbdd430daa6fe9b722ad33437ae",
+        "values": [
+            "Each size lists Length, Bust and Shoulder, in that order.",
+            "S: 55, 74, 32.5.",
+            "M: 56, 78, 33.7.",
+            "L: 57, 82, 34.9.",
+            "XL: 58, 86, 36.1."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level. Length: Measure from the highest point of the shoulder down to the hem. Shoulder: Measure across the back from shoulder seam to shoulder seam."
+        ]
+    },
+    {
+        "chart": "swing-skort",
+        "slugs": [
+            "the-swing-skort"
+        ],
+        "name": "Swing Skort",
+        "filename": "swing-skort-illustrated-20261116.jpg",
+        "sha256": "0ad39345bc63889c2917c720b8243678cb5fb0d6d1ff16a07d757a1307044712",
+        "values": [
+            "Each size lists Length, Waist, Inner Hip, Inner Leg Opening and Inner Length, in that order.",
+            "S: 35, 64, 72, 40, 8.5.",
+            "M: 36, 68, 76, 42, 8.8.",
+            "L: 37, 72, 80, 44, 9.1.",
+            "XL: 38, 76, 84, 46, 9.4.",
+            "2XL: 39, 80, 88, 48, 9.7."
+        ],
+        "instructions": [
+            "Length: Measure from the top of the waistband to the hem. Waist: Measure around the narrowest part of your waist. Inner Hip: Measure around the fullest part of your hips (below the waistband). Inner Leg Opening: Measure across the leg opening of the built-in shorts. Inner Length: Measure the length of the inner shorts (from crotch to hem)."
+        ]
+    },
+    {
+        "chart": "flow-skort",
+        "slugs": [
+            "the-flow-skort"
+        ],
+        "name": "Flow Skort",
+        "filename": "flow-skort-illustrated-20261203.jpg",
+        "sha256": "01824f26c510a83b860769c4e488dad1412e6cc53d3a47cfe93309fff7bf56cc",
+        "values": [
+            "Each size lists Length, Waist and Hip, in that order.",
+            "S: 33, 62, 72.",
+            "M: 34, 66, 78.",
+            "L: 35, 70, 84.",
+            "XL: 36, 74, 90."
+        ],
+        "instructions": [
+            "Length: Measure from the top of the waistband to the hem.",
+            "Waist: Measure around the narrowest part of your waist.",
+            "Hip: Measure around the fullest part of your hips.",
+            "Please allow 1–2 cm difference due to manual measurement."
+        ],
+        "units": "centimeters (cm)"
+    },
+    {
+        "chart": "mesh-flow-skort",
+        "slugs": [
+            "the-mesh-flow-skort"
+        ],
+        "name": "Mesh Flow Skort",
+        "filename": "mesh-flow-skort-illustrated-20261203.jpg",
+        "sha256": "9cffab70317a5aa055c5bad05596787b7b637cbb2e3c1dbd343f6cc5a5e72499",
+        "values": [
+            "Each size lists Waist, Hip and Length, in that order.",
+            "S: 63, 73, 30.5.",
+            "M: 68, 78, 31.5.",
+            "L: 73, 83, 32.5.",
+            "XL: 78, 88, 33.5."
+        ],
+        "instructions": [
+            "Waist: Measure around the narrowest part of your waist.",
+            "Hip: Measure around the fullest part of your hips.",
+            "Length: Measure from the top of the waistband to the hem.",
+            "Please allow 1–2 cm difference due to manual measurement."
+        ],
+        "units": "centimeters (cm)"
+    },
+    {
+        "chart": "mesh-overlay-biker-skort",
+        "slugs": [
+            "the-mesh-overlay-biker-skort"
+        ],
+        "name": "Mesh Overlay Biker Skort",
+        "filename": "mesh-overlay-biker-skort-illustrated-20261203.jpg",
+        "sha256": "f83c1bedce62a42a82ff344348cb19fda05e80de2ccf3b8349e5ef24954c6c1e",
+        "values": [
+            "Each size lists Waist, Length and Hip, in that order.",
+            "S: 56, 29, 66.",
+            "M: 60, 30, 70.",
+            "L: 64, 31, 74.",
+            "XL: 68, 32, 78."
+        ],
+        "instructions": [
+            "Waist: Measure around the narrowest part of your waist.",
+            "Length: Measure from the top of the waistband to the hem.",
+            "Hip: Measure around the fullest part of your hips.",
+            "Please allow 1–2 cm difference due to manual measurement."
+        ],
+        "units": "centimeters (cm)"
+    },
+    {
+        "chart": "cross-back-bra",
+        "slugs": [
+            "the-cross-back-bra"
+        ],
+        "name": "Cross-back Bra",
+        "filename": "cross-back-bra-illustrated-20261203.jpg",
+        "sha256": "3d6075ff8af5287689cc190e69e9968ca7ace52b5f5816fb6a53d13a8fea8724",
+        "values": [
+            "Each size lists Length, Bust and Under Bust, in that order.",
+            "S: 27, 34.5, 31.5.",
+            "M: 28, 36.5, 33.5.",
+            "L: 29, 38.5, 35.5.",
+            "XL: 30, 40.5, 36.5."
+        ],
+        "instructions": [
+            "Bust: Measure around the fullest part of your bust, keeping the tape level.",
+            "Under Bust: Measure around the bottom opening of the bra.",
+            "Length: Measure from the highest point of the shoulder down to the hem.",
+            "Please allow 1–2 cm difference due to fabric stretch and manufacturing."
+        ],
+        "units": "inches (in)"
+    },
 ].map(guide => ({ ...guide, filename: guide.filename ?? `${guide.chart}-illustrated-20260919.jpg` }));
 const productGuides = guides.flatMap(guide => guide.slugs.map(slug => ({ ...guide, slug })));
 
@@ -466,22 +714,22 @@ for (const { slug, ...guide } of productGuides) {
         assert.ok(html.includes(`aria-describedby="${descriptionId}"`));
         const description = html.match(new RegExp(`<div id="${descriptionId}" hidden>([^<]+)</div>`))?.[1];
         assert.ok(description, 'link references a hidden complete text alternative');
-        assert.ok(description.includes('measurements in centimeters (cm).'));
+        assert.ok(description.includes('measurements in ' + (guide.units ?? 'centimeters (cm)') + '.'));
         for (const value of [...guide.values, ...guide.instructions]) {
             assert.ok(description.includes(value), `${guide.chart}: ${value}`);
         }
         assert.ok(description.includes('If you are between sizes, we recommend sizing up for a more comfortable fit.'));
         for (const other of guides.filter(item => item.chart !== guide.chart)) {
-            assert.ok(!html.includes(other.filename), 'another product chart must not appear');
+            assert.ok(!html.includes('/size-guides/' + other.filename + '"'), 'another product chart must not appear');
         }
     });
 }
 
 test('other skorts, dresses and unknown products never inherit an approved chart', () => {
-    for (const slug of ['the-everyday-skort', 'the-flow-skort', 'the-breeze-skort',
+    for (const slug of ['the-everyday-skort', 'the-flow-skort-lookalike', 'the-breeze-skort',
         'the-court-dress', 'the-ribbed-tank', 'the-sculpt-legging', 'the-sculpt-romper',
         'the-bubble-dress', 'the-elite-dress', 'the-courtline-dress',
-        'the-match-polo', 'the-everyday-tee', 'unrelated-mens-polo', 'mens-training-shorts',
+        'unrelated-mens-polo', 'mens-training-shorts',
         'everyday-active-polo', 'everyday-active-tee-lookalike', 'every-active-polo-lookalike',
         'essential-workout-shorts-lookalike',
         'the-court-skort-lookalike', 'the-eyelet-dress-lookalike', 'Bubble-Dress', '']) {
@@ -539,7 +787,7 @@ test('product fallback pages show only their exact selected visual chart', () =>
             assert.ok(link.includes('/size-guide/?chart=' + chart + '#' + chart + '-size-chart'));
         }
         for (const other of guides.filter(item => item.chart !== chart)) {
-            assert.ok(!html.includes(other.filename));
+            assert.ok(!html.includes('/size-guides/' + other.filename + '"'));
         }
     }
 });
@@ -584,7 +832,7 @@ test('original illustrated guides are intact and restricted to their exact produ
             assert.match(html, /width="853" height="1280" loading="lazy" alt="[^"]+"/);
             assert.match(html, /target="_blank" rel="noopener" aria-label="Open [^"]+new tab"/);
             for (const other of guides.filter(item => item.chart !== chart)) {
-                assert.ok(!html.includes(other.filename));
+                assert.ok(!html.includes('/size-guides/' + other.filename + '"'));
             }
         }
     }
@@ -600,4 +848,22 @@ test('original illustrated guides are intact and restricted to their exact produ
     }
     assert.equal([...renderGuide({ action: 'page', page: true }).matchAll(/<img /g)].length, 0);
     assert.doesNotMatch(renderGuide({ action: 'content', chart: 'unapproved' }), /<img/);
+});
+
+test('Swing Skort explains numeric selectors only on its own guide', () => {
+    for (const { chart, slugs } of guides) {
+        for (const html of [renderGuide({ slug: slugs[0] }), renderGuide({ action: 'page', page: true, query: { chart } })]) {
+            assert.equal(html.includes('This chart uses letter sizes. The size selector uses numbers.'), chart === 'swing-skort');
+            if (chart === 'swing-skort') assert.ok(html.includes('Contact us to confirm your size.</a>'));
+        }
+    }
+});
+
+test('Cross-back Bra shows length guidance above the illustration on both views', () => {
+    for (const html of [renderGuide({ slug: 'the-cross-back-bra' }),
+        renderGuide({ action: 'page', page: true, query: { chart: 'cross-back-bra' } })]) {
+        const note = html.indexOf('Please confirm the length with B Active before ordering.');
+        assert.ok(note >= 0 && note < html.indexOf('<figure'));
+        assert.match(html.slice(note, html.indexOf('<figure')), /href="https:\/\/bactiveph\.com\/contact\/"/);
+    }
 });

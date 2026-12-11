@@ -1,6 +1,6 @@
 # Kids in the Shop menu
 
-John approved the commit, push, pull request, and deployment on December 11, 2026, subject to passing checks. Production verification is pending. Severity is low.
+Deployed and verified on December 11, 2026. John approved the commit, push, pull request, and deployment subject to passing checks. Severity is low.
 
 The desktop and mobile Shop menus share the collection list in `wordpress/wp-content/mu-plugins/bactiveph-sage-header.php`. Add Kids between Men and Accessories and link it to `/collections/kids/`. The production collection returned HTTP 200 and WooCommerce reported three products. Production already includes Accessories, so this change records the existing link in source and in both menu contracts.
 
@@ -19,3 +19,13 @@ Follow the production backup and release procedure in the project access runbook
 Verify that the new link appears once under Shop on desktop and mobile, opens the Kids collection, and leaves the existing menu items in their current relative order. Read back the deployed bytes and check for new critical PHP errors.
 
 If rollback is needed, check that the deployed file still matches the installed candidate, atomically restore the verified preimage, invalidate affected caches, and read back both menus. If another writer changed the file, inspect the current version before removing the Kids link.
+
+## Production receipt
+
+The Sage header workflow passed on the reviewed commit `f1591f3d2037d8740c90e9c83e31cac73de1dfce`. The production release used the exact PHP file from that commit. [Draft PR #159](https://github.com/john8barry/bactiveph_com/pull/159) · [Sage header workflow](https://github.com/john8barry/bactiveph_com/actions/runs/48742314512)
+
+The release verified all eight off-server backup archives across all six site components and retained the exact prior file. The new file was linted, installed atomically at 1:12 a.m. Mountain time, and read back with SHA-256 `623ed14df94d17a5462d98ef62b15ae8004fae93b790cb535aa397c5b3dfbc85`. The release cleared LiteSpeed's page cache.
+
+Browser checks at desktop and mobile widths opened Shop, followed Kids to its three-product collection, and confirmed the full menu order. Independent ordinary requests verified the updated navigation on cache hits for the homepage, Shop, and Kids collection. Accessories and cart also returned the updated menu. The empty checkout request returned to the cart.
+
+The installed bytes and retained rollback copies passed a separate readback. There were no new critical PHP errors during 68 seconds of monitoring. The shared production writer lock was released. Private backup and rollback receipts are retained outside the repository.

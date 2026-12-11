@@ -57,8 +57,10 @@ namespace {
         'Sports Bras' => '/collections/sports-bras',
         'Tops & Tanks' => '/collections/tops',
         'Men' => array('Tops' => '/collections/tops-men/'),
+        'Kids' => '/collections/kids/',
+        'Accessories' => '/collections/accessories/',
         'Shop All' => '/shop/',
-    ), 'Men follows Tops & Tanks and precedes Shop All');
+    ), 'Shop collection destinations and order match the storefront');
     $bottoms_count = 'error';
     check(\BactivePH\SageHeader\men_links() === array('Tops' => '/collections/tops-men/'), 'Bottoms lookup errors leave no broken link');
     $bottoms_count = 0;
@@ -106,7 +108,7 @@ namespace {
         }
     }
     check($mobileLabels === array('Shop', 'Pickleball Looks', 'About', 'Contact'), 'mobile top-level navigation follows requested priority order');
-    $expectedCollections = array('Leggings', 'Pickleball Dresses', 'Pilates & Yoga', 'Sets', 'Skorts', 'Sports Bras', 'Tops & Tanks', 'Men', 'Shop All');
+    $expectedCollections = array('Leggings', 'Pickleball Dresses', 'Pilates & Yoga', 'Sets', 'Skorts', 'Sports Bras', 'Tops & Tanks', 'Men', 'Kids', 'Accessories', 'Shop All');
     foreach (array(
         'desktop' => '//nav[contains(concat(" ",normalize-space(@class)," ")," bactive-header__primary ")]//div[contains(concat(" ",normalize-space(@class)," ")," bactive-header__dropdown ")]/*[self::a or self::details]',
         'mobile' => '//nav[contains(concat(" ",normalize-space(@class)," ")," bactive-header__mobile-panel ")]//div[contains(concat(" ",normalize-space(@class)," ")," bactive-header__collection-links ")]/*[self::a or self::details]',
@@ -115,7 +117,9 @@ namespace {
         foreach ($xpath->query($query) as $node) {
             $collectionLabels[] = trim($node->nodeName === 'details' ? $xpath->query('./summary', $node)->item(0)->textContent : $node->textContent);
         }
-        check($collectionLabels === $expectedCollections, $deviceName . ' renders Men between Tops & Tanks and Shop All');
+        check($collectionLabels === $expectedCollections, $deviceName . ' renders Kids between Men and Accessories');
+        $kids = $xpath->query($query . '[self::a][@href="https://bactiveph.com/collections/kids/"][normalize-space(.)="Kids"]');
+        check($kids->length === 1, $deviceName . ' links directly to the Kids collection');
         $men = $xpath->query($query . '[contains(concat(" ",normalize-space(@class)," ")," bactive-header__men ")]');
         check($men->length === 1, $deviceName . ' renders one nested Men disclosure');
         $tops = $xpath->query('.//a[@href="https://bactiveph.com/collections/tops-men/"]', $men->item(0));

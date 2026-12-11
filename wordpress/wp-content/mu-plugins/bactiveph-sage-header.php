@@ -73,6 +73,8 @@ function links($group) {
             'Sports Bras' => '/collections/sports-bras',
             'Tops & Tanks' => '/collections/tops',
             'Men' => men_links(),
+            'Kids' => '/collections/kids/',
+            'Accessories' => '/collections/accessories/',
             'Shop All' => '/shop/',
         );
     }

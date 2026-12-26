@@ -1,6 +1,8 @@
 <?php
 /** Real Woo/HPOS integration; invoked only in tools/cashier/runtime.py fixture. */
 use BActive\Cashier\Plugin;
+use BActive\Cashier\Stock;
+use Automattic\WooCommerce\Checkout\Helpers\ReserveStockException;
 use BActive\PayMongo\Gateway;
 use BActive\PayMongo\Order_Lock;
 
@@ -51,6 +53,24 @@ function qty(int $id): int { return (int) wc_get_product($id)->get_stock_quantit
 
 check(Plugin::ready(), 'Woo and protected gateway available');
 check(Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled(), 'Real HPOS datastore is authoritative');
+// Pin both supported query shapes even when CI's Woo predates 11.3.1.
+foreach (array('orders.status', 'posts.post_status') as $column) {
+    $legacy = "$column IN ( 'wc-checkout-draft', 'wc-pending' )";
+    $expanded = "( $legacy OR $column IN ( 'wc-failed', 'wc-processing', 'wc-on-hold', 'wc-completed' ) )";
+    $tail = " AND stock_table.`expires` > NOW() AND stock_table.`product_id` = 2 AND stock_table.`order_id` != 9"
+          . " AND NOT (stock_table.`order_id` IN (3)) LOCK IN SHARE MODE";
+    foreach (array($legacy, $expanded) as $condition) {
+        $sql = Stock::reservation_query("WHERE $condition" . $tail, 2, 9);
+        check(str_starts_with($sql, "WHERE ($condition OR (") && str_ends_with($sql, '))' . $tail)
+            && substr_count($sql, Stock::SENTINEL) === 1 && str_contains($sql, 'cashier_hold.order_id = stock_table.order_id'),
+            "Preserve Woo status grouping, exclusions and locking for $column");
+    }
+    $closed = false;
+    try { Stock::reservation_query("WHERE $legacy OR 1=1" . $tail, 2, 9); }
+    catch (RuntimeException $e) { $closed = str_contains($e->getMessage(), 'compatibility review'); }
+    check($closed, "Unreviewed stock query rejected for $column");
+}
+
 wp_set_current_user(0);
 check(api('GET', 'products')->get_status() === 403, 'Anonymous denied');
 $a = associate();
@@ -131,7 +151,9 @@ check($r->get_status() >= 400, 'A second associate cannot reserve the last unit'
 $online = wc_create_order(array('status' => 'pending', 'created_via' => 'checkout'));
 $online->add_product(wc_get_product($last), 1); $online->calculate_totals();
 $blocked = false;
-try { wc_reserve_stock_for_order($online); } catch (Throwable $e) { $blocked = true; }
+try { wc_reserve_stock_for_order($online); } catch (ReserveStockException $e) {
+    $blocked = $e->getErrorCode() === 'woocommerce_product_not_enough_stock';
+}
 check($blocked, 'Standard online checkout respects cashier last-unit reservation');
 foreach (array('untracked', 'backorder') as $label) {
     associate(); $ids = get_option('bactive_cashier_fixture_ids');
@@ -141,6 +163,29 @@ foreach (array('untracked', 'backorder') as $label) {
 associate();$virtual_id=item(2);$virtual=wc_get_product($virtual_id);$virtual->set_virtual(true);$virtual->save();
 $virtual_response=api('POST','sales',array('key'=>wp_generate_uuid4(),'items'=>array(array('id'=>$virtual_id,'quantity'=>1))));
 check($virtual_response->get_status()>=400, 'Virtual item cannot bypass physical goods handover');
+
+// No payment certainty on failure. Woo 11.3.1+ also performs direct
+// cleanup of residual reservations after a partially successful reduction.
+associate(); $failed_product = item(1); [$failed_key] = sale($failed_product);
+$failed_order = order_for($failed_key);
+$failed_order->update_status('failed');
+check((int) wc_get_held_stock_quantity(wc_get_product($failed_product)) === 1, 'Failed payment keeps cashier hold');
+wc_release_stock_for_order($failed_order);
+check((int) wc_get_held_stock_quantity(wc_get_product($failed_product)) === 1, 'Direct cleanup cannot erase an unresolved cashier hold');
+
+associate(); $first = item(2); $second = item(2); $pair_key = wp_generate_uuid4();
+$pair = api('POST', 'sales', array('key' => $pair_key, 'items' => array(
+    array('id' => $first, 'quantity' => 1), array('id' => $second, 'quantity' => 1)
+)));
+check($pair->get_status() === 200, 'Two-line reservation created');
+$pair_order = order_for($pair_key);
+$skip_one = static fn($product, $item) => $item->get_product_id() === $second ? false : $product;
+add_filter('woocommerce_order_item_product', $skip_one, 100, 2);
+try { wc_maybe_reduce_stock_levels($pair_order->get_id()); }
+finally { remove_filter('woocommerce_order_item_product', $skip_one, 100); }
+Stock::maybe_release($pair_order);
+check(qty($first) === 1 && qty($second) === 2 && (int) wc_get_held_stock_quantity(wc_get_product($second)) === 1,
+    'Skipped line remains protected after another line was reduced');
 
 // Crash after paid status persistence but before stock effects must retain the hold.
 associate(); $crash_product = item(1); [$crash_key] = sale($crash_product);
@@ -159,11 +204,15 @@ check($deny_deactivation, 'Plugin deactivation denied while cashier holds remain
 $competing = wc_create_order(array('status' => 'pending', 'created_via' => 'checkout'));
 $competing->add_product(wc_get_product($crash_product), 1); $competing->calculate_totals();
 $blocked = false;
-try { wc_reserve_stock_for_order($competing); } catch (Throwable $e) { $blocked = true; }
+try { wc_reserve_stock_for_order($competing); } catch (ReserveStockException $e) {
+    $blocked = $e->getErrorCode() === 'woocommerce_product_not_enough_stock';
+}
 check($blocked, 'Online checkout cannot buy crash-held last unit');
 $wpdb->update($wpdb->prefix . 'wc_orders', array('status' => 'wc-cancelled'), array('id' => $crash_order->get_id()));
 $crash_order = wc_get_order($crash_order->get_id());
 $crash_order->get_data_store()->read($crash_order);
+check((int) wc_get_held_stock_quantity(wc_get_product($crash_product)) === 1, 'Unverified cancellation retains claimed hold');
+check((int) wc_get_held_stock_quantity(wc_get_product($crash_product), $crash_order->get_id()) === 0, 'Own order exclusion still applies');
 $guarded = false;
 try { \BActive\Cashier\Stock::release_verified_cancel($crash_order); } catch (Throwable $e) { $guarded = true; }
 check($guarded, 'Verified cancellation requires order fence');
@@ -176,6 +225,9 @@ $ordinary = wc_create_order(array('status' => 'pending', 'created_via' => 'check
 $ordinary->add_product(wc_get_product($ordinary_product), 1); $ordinary->calculate_totals();
 wc_reserve_stock_for_order($ordinary);
 check((int) wc_get_held_stock_quantity(wc_get_product($ordinary_product)) === 1, 'Ordinary Woo reservation still counted');
+$wpdb->update($wpdb->prefix . 'wc_orders', array('status' => 'wc-cancelled'), array('id' => $ordinary->get_id()));
+check((int) wc_get_held_stock_quantity(wc_get_product($ordinary_product)) === 0, 'Ordinary cancelled reservation is not a cashier hold');
+$wpdb->update($wpdb->prefix . 'wc_orders', array('status' => 'wc-pending'), array('id' => $ordinary->get_id()));
 \BActive\Cashier\Stock::maybe_release($ordinary);
 check((int) wc_get_held_stock_quantity(wc_get_product($ordinary_product)) === 0, 'Ordinary Woo reservation release unchanged');
 

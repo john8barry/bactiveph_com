@@ -63,3 +63,11 @@ Keep the cashier plugin, PayMongo plugin and recovery workers active while outst
 Staff source documents are `STAFF-GUIDE.md` and `COUNTER-CHECKLIST.md`. The PDF and editable Word guide include real captures of the implemented training screen, sanitized synthetic examples and visible training labels. Every rendered page was visually inspected; see ARTIFACT-QA.md. A screenshot is workflow documentation, not payment-provider test evidence.
 
 Official workflow references: [WooCommerce order management](https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/), [WooCommerce order statuses](https://woocommerce.com/document/managing-orders/order-statuses/), [PayMongo Hosted Checkout](https://docs.paymongo.com/docs/payment-channels-hosted-checkout), [PayMongo go-live checklist](https://docs.paymongo.com/docs/payment-channels-go-live-checklist).
+
+## WooCommerce stock compatibility
+
+Before a WooCommerce update, compare the installed reservation query, direct stock release, and failed-order hooks with the candidate. Run the cashier suite against that WooCommerce build in a disposable store as well as the repository version. Verify a stocked guest checkout, last-unit contention, a failed payment, a skipped stock line, and cancellation before and after verified closure. Test with the production order storage mode. A working empty cart gives no evidence about inventory checks.
+
+The stock filter accepts the legacy status list and the grouped WooCommerce 11.3.2 list. Unknown status conditions stop sales for review. WordPress's order-only reservation delete must preserve cashier rows expiring at the year-9999 marker until verified release. Recheck this delete format on WordPress upgrades. Keep the shopper's stale-hold exclusion off. Never disable the cashier plugin to clear a cart error.
+
+For this file-only release, compare the installed file to the recorded backup and confirm schema compatibility. If a regression requires rollback, pause new cashier sales first, atomically restore the verified prior class-stock.php, and verify its hash, existing claims, and holds. The prior version blocks stocked carts on WooCommerce 11.3.2. Keep affected checkout blocked pending repair and leave payment recovery running.

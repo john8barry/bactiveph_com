@@ -9,9 +9,17 @@ defined('ABSPATH') || exit;
 final class Stock {
     const SENTINEL = '9999-12-31 23:59:59';
 
+    private static ?int $verified_release = null;
+
     public static function boot(): void {
         add_filter('woocommerce_query_for_reserved_stock', array(self::class, 'reservation_query'), 100, 3);
-        foreach (array('woocommerce_payment_complete', 'woocommerce_order_status_cancelled', 'woocommerce_order_status_completed', 'woocommerce_order_status_processing', 'woocommerce_order_status_on-hold') as $hook) {
+        add_filter('query', array(self::class, 'protect_direct_release'));
+        $hooks = array('woocommerce_payment_complete', 'woocommerce_order_status_cancelled', 'woocommerce_order_status_completed', 'woocommerce_order_status_processing', 'woocommerce_order_status_on-hold');
+        // Older Woo versions do not release failed orders automatically.
+        if (has_action('woocommerce_order_status_failed', 'wc_release_stock_for_order') === 11) {
+            $hooks[] = 'woocommerce_order_status_failed';
+        }
+        foreach ($hooks as $hook) {
             remove_action($hook, 'wc_release_stock_for_order', 11);
             add_action($hook, array(self::class, 'maybe_release'), 11);
         }
@@ -21,20 +29,63 @@ final class Stock {
     }
 
     /**
-     * Woo normally counts only pending orders. A payment status can be persisted
-     * before stock hooks finish, so retain the existing query (and its row locks)
-     * while extending only its status predicate. OR counts each hold once.
+     * Preserve Woo's entire status condition, including the additional statuses
+     * in 11.3.1+. Only a claimed cashier hold may outlive those statuses.
+     * The expiry, product, order exclusions and locks must still apply to both.
      */
     public static function reservation_query(string $query, $product_id, $exclude_order_id): string {
-        $table = Plugin::table();
-        $pattern = "/WHERE\s+((?:orders\.status|posts\.post_status)\s+IN\s*\(\s*'wc-checkout-draft'\s*,\s*'wc-pending'\s*\))/i";
-        $replacement = "WHERE ($1 OR (stock_table.expires = '" . self::SENTINEL . "' AND EXISTS (SELECT 1 FROM {$table} cashier_hold WHERE cashier_hold.order_id = stock_table.order_id)))";
-        $result = preg_replace($pattern, $replacement, $query, 1, $count);
-        if ($count !== 1 || !is_string($result)) {
-            // A Woo query-shape change must be reviewed before allowing stock sales.
-            throw new \RuntimeException('The cashier inventory hold query needs a compatibility review.');
+        global $wpdb;
+        $legacy = "'wc-checkout-draft', 'wc-pending'";
+        $extra = "'wc-failed', 'wc-processing', 'wc-on-hold', 'wc-completed'";
+        $hold = $wpdb->prepare(
+            'stock_table.expires = %s AND EXISTS (SELECT 1 FROM %i cashier_hold WHERE cashier_hold.order_id = stock_table.order_id)',
+            self::SENTINEL, Plugin::table()
+        );
+        foreach (array('orders.status', 'posts.post_status') as $column) {
+            $base = "$column IN ( $legacy )";
+            foreach (array($base, "( $base OR $column IN ( $extra ) )") as $condition) {
+                $pattern = '/\bWHERE\s+' . preg_quote($condition, '/') . '(?=\s+AND stock_table\.`expires` > NOW\(\))/';
+                $result = preg_replace($pattern, "WHERE ($condition OR ($hold))", $query, -1, $count);
+                if ($count === 1 && is_string($result)) {
+                    return $result;
+                }
+            }
         }
-        return $result;
+        throw new \RuntimeException('The cashier inventory hold query needs a compatibility review.');
+    }
+
+    /**
+     * Woo 11.3.1+ calls release_stock_for_order() directly after its reduction
+     * loop, even when a line failed. Protect the remaining sentinel rows in the
+     * same DELETE, without a read/delete race. Ordinary holds still expire/release.
+     */
+    public static function protect_direct_release(string $query): string {
+        global $wpdb;
+        if (!str_starts_with($query, 'DELETE FROM `') || empty($wpdb->wc_reserved_stock)) {
+            return $query;
+        }
+        $prefix = "DELETE FROM `{$wpdb->wc_reserved_stock}` WHERE `order_id` = ";
+        if (!str_starts_with($query, $prefix)) {
+            return $query;
+        }
+        $value = substr($query, strlen($prefix));
+        if (!preg_match("/^('?)([0-9]+)\\1$/D", $value, $match)) {
+            throw new \RuntimeException('The cashier stock release needs a compatibility review.');
+        }
+        if (self::$verified_release === (int) $match[2]) {
+            return $query;
+        }
+        return $query . $wpdb->prepare(' AND `expires` <> %s', self::SENTINEL);
+    }
+
+    private static function release_verified(\WC_Order $order): void {
+        $previous = self::$verified_release;
+        self::$verified_release = $order->get_id();
+        try {
+            (new ReserveStock())->release_stock_for_order($order);
+        } finally {
+            self::$verified_release = $previous;
+        }
     }
 
     public static function maybe_release($order): void {
@@ -49,7 +100,7 @@ final class Stock {
         if (!$fresh instanceof \WC_Order) return;
         $fresh->read_meta_data(true);
         if (Plugin::stock_done($fresh)) {
-            (new ReserveStock())->release_stock_for_order($fresh);
+            self::release_verified($fresh);
         }
         // Cancellation status alone never proves that a PayMongo URL is unpayable.
         // The manager's verified cancellation path calls release_verified_cancel.
@@ -61,7 +112,7 @@ final class Stock {
             || !\BActive\PayMongo\Order_Lock::held_by_request($order->get_id())) {
             throw new \RuntimeException('Verified cancellation requires the cashier order lock.');
         }
-        (new ReserveStock())->release_stock_for_order($order);
+        self::release_verified($order);
     }
 
     public static function guard_deactivation(): void {
